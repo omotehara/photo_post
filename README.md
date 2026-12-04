@@ -2,15 +2,10 @@
 授業で作成した私用メアドのアカウントが使用量を超えたので、そこで作ったデータをファイルにして学校のメアドアカウントに移動させてます。
 
 
-<<<<<<< HEAD
 
 ファイルから移動、更新ボタン、投稿編集とかが効かない
 
 
-=======
-ファイルから移動、更新ボタン、投稿編集とかが効かない
-
->>>>>>> 8ef13b092d0ea0db569709056b73b861c8cb6ae9
 This README would normally document whatever steps are necessary to get the
 application up and running.
 
