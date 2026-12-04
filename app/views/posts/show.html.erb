@@ -6,9 +6,9 @@
 <div style="margin-bottom: 15px;">
   <span><strong>画像</strong></span>
   <% if @post.image.attached? %>
-    <%= image_tag @post.image, size: "250x250", style: "vertical-align: top; margin-left: 10px;" %>
+    <%= image_tag @post.image, size: "600x600", style: "vertical-align: top; margin-left: 10px;" %>
   <% else %>
-    <%= image_tag "NoImage.png", size: "250x250", style: "vertical-align: top; margin-left: 10px;" %>
+    <%= image_tag "NoImage.png", size: "600x600", style: "vertical-align: top; margin-left: 10px;" %>
   <% end %>
 </div>
 

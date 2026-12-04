@@ -10,5 +10,7 @@ class User < ApplicationRecord
   has_one_attached :icon
 
   # 名前のバリデーション
-  validates :name, presence: true, length: { maximum: 20 }
+  validates :name, presence: true,
+                   length: { maximum: 20 },
+                   uniqueness: true
 end

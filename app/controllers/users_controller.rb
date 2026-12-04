@@ -15,6 +15,7 @@ class UsersController < ApplicationController
     if @user.update(user_params)
       redirect_to mypage_path, notice: "ユーザー情報を更新しました"
     else
+      flash.now[:alert] = @user.errors.full_messages.join(", ")
       render :edit, status: :unprocessable_entity
     end
   end
@@ -22,6 +23,6 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:name, :icon)
+    params.require(:user).permit(:name, :email, :icon)
   end
 end

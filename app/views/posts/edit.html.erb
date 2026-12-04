@@ -1,2 +1,30 @@
-<h1>Posts#edit</h1>
-<p>Find me in app/views/posts/edit.html.erb</p>
+
+<h1>投稿編集</h1>
+
+<%= form_with model: @post, local: true do |f| %>
+  <div class="field">
+    <%= f.label :title, "タイトル" %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div class="field">
+    <%= f.label :content, "投稿内容" %>
+    <%= f.text_area :content %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image, "画像" %>
+    <%= f.file_field :image %>
+  </div>
+
+  <% if @post.image.attached? %>
+    <p>現在の画像</p>
+    <%= image_tag @post.image, size: "250x250" %>
+  <% end %>
+
+  <div class="actions">
+    <%= f.submit "更新" %>
+  </div>
+<% end %>
+
+<%= link_to "投稿詳細へ戻る", post_path(@post) %>

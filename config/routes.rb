@@ -1,11 +1,4 @@
 Rails.application.routes.draw do
-  get "posts/index"
-  get "posts/show"
-  get "posts/new"
-  get "posts/edit"
-  get "users/show"
-  get "users/edit"
-  get "homes/top"
   # Deviseのログイン機能
   devise_for :users
 
@@ -13,13 +6,13 @@ Rails.application.routes.draw do
   devise_scope :user do
     root to: "devise/sessions#new"
   end
-  
+
   # マイページ
   get "mypage", to: "users#show", as: "mypage"
 
-  # ユーザー編集
-  get "users/edit", to: "users#edit", as: "edit_user"
-  patch "users", to: "users#update", as: "user"
+  # ユーザー情報編集（DeviseとURLを分ける）
+  get "mypage/edit", to: "users#edit", as: "edit_mypage"
+  patch "mypage", to: "users#update", as: "update_mypage"
 
   # 投稿機能
   resources :posts
